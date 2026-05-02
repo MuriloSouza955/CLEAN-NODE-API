@@ -18,19 +18,18 @@ export class SignupController implements Controller {
           return badRequest(new MissingParamError(field))
         }
       }
-      if (httpRequest.body.password !== httpRequest.body.passwordConfirmation) {
+      const { email, password, passwordConfirmation } = httpRequest.body
+      if (password !== passwordConfirmation) {
         return badRequest(new InvalidParamError('passwordConfirmation'))
       }
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-      const isValid = this.emailValidator.isValid(httpRequest.body.email)
+      const isValid = this.emailValidator.isValid(email)
       if (!isValid) {
         return badRequest(new InvalidParamError('email'))
       }
       return {
         statusCode: 200,
         body: {
-          name: httpRequest.body.name,
-          email: httpRequest.body.email
+          email
         }
       }
     } catch (error) {
