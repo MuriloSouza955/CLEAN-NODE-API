@@ -4,6 +4,9 @@
     "module": "commonjs",
     "target": "ES2019",
     "esModuleInterop": true,
-    "allowJs": true
-  }
+    "allowJs": true,
+    "strict": true
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["dist", "node_modules"]
 }
