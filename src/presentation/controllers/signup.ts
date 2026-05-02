@@ -1,8 +1,7 @@
 import { MissingParamError, InvalidParamError } from '../errors'
-import type { HttpRequest, HttpResponse } from '../protocols/http'
 import { badRequest, serverError } from '../helpers/http-helper'
 import type { Controller } from '../protocols/controller'
-import type { EmailValidator } from '../protocols/emailValidator'
+import type { EmailValidator, HttpRequest, HttpResponse } from '../protocols'
 
 export class SignupController implements Controller {
   private readonly emailValidator: EmailValidator

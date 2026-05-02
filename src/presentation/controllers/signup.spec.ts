@@ -1,6 +1,6 @@
 import { SignupController } from './signup'
 import { MissingParamError, InvalidParamError, ServerError } from '../errors'
-import type { EmailValidator } from '../protocols/emailValidator'
+import type { EmailValidator } from '../protocols'
 
 interface SutTypes {
   sut: SignupController
