@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "lint": "eslint . --ext .ts --no-error-on-unmatched-pattern",
+    "prepare": "husky",
     "test": "jest --passWithNoTests",
     "test:staged": "jest --passWithNoTests"
   },
