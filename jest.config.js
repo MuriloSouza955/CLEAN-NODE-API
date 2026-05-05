@@ -7,6 +7,7 @@ module.exports = {
     '!<rootDir>/src/**/**-protocols.ts',
     '!<rootDir>/src/main/**'
   ],
+  preset: '@shelf/jest-mongodb',
   coverageDirectory: 'coverage',
   testEnvironment: 'node',
   transform: {
