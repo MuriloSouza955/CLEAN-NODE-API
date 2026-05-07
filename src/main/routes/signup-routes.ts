@@ -1,9 +1,7 @@
 import type { Router } from 'express'
+import { adaptRoute } from '../adapter/express-routes'
+import { makeSignupController } from '../factories/signup'
 
 export default (router: Router): void => {
-  router.post('/signup', (req, res) => {
-    res.json({
-      ok: 'ok'
-    })
-  })
+  router.post('/signup', adaptRoute(makeSignupController()))
 }
