@@ -8,6 +8,7 @@
     "lint": "eslint . --ext .ts --no-error-on-unmatched-pattern",
     "prepare": "husky",
     "test": "jest --passWithNoTests --silent --noStackTrace --runInBand",
+    "test:hook": "jest --passWithNoTests --silent --noStackTrace --runInBand --reporters=summary",
     "test:verbose": "jest --passWithNoTests --runInBand",
     "test:unit": "npm test -- --watch -c jest-unit-config.js",
     "test:integration": "npm test -- --watch --config jest-integration-config.js",
