@@ -1,5 +1,5 @@
 import type { AccountModel } from '../../../domain/models/account'
-import { type AuthenticationModel } from '../../../domain/usecases/authentication'
+import type { AuthenticationModel } from '../../../domain/usecases/authentication'
 import type { LoadAccountByEmailRepository } from '../../protocols/db/load-acccount-by-email-repository'
 import { DbAuthentication } from './db-authentication'
 
@@ -17,7 +17,7 @@ const makeFakeAuthentication = (): AuthenticationModel => ({
 
 const makeLoadAccountByEmailRepositiry = (): LoadAccountByEmailRepository => {
   class LoadAccountByEnmailRepositoryStub implements LoadAccountByEmailRepository {
-    async load (email: string): Promise<AccountModel> {
+    async load (email: string): Promise<AccountModel | null> {
       return await new Promise(resolve => { resolve(makeFakeAccount()) })
     }
   }
@@ -51,5 +51,12 @@ describe('DbAuthentication UseCase', () => {
     jest.spyOn(loadAccountByEnmailRepositoryStub, 'load').mockReturnValueOnce(new Promise((resolve, reject) => { reject(new Error()) }))
     const promise = sut.auth(makeFakeAuthentication())
     await expect(promise).rejects.toThrow()
+  })
+
+  test('Should return null if LoadAccountByEmailRepositiry returns null', async () => {
+    const { sut, loadAccountByEnmailRepositoryStub } = makeSut()
+    jest.spyOn(loadAccountByEnmailRepositoryStub, 'load').mockReturnValueOnce(new Promise(resolve => { resolve(null) }))
+    const accessToken = await sut.auth(makeFakeAuthentication())
+    expect(accessToken).toBeNull()
   })
 })

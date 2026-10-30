@@ -8,8 +8,11 @@ export class DbAuthentication implements Authentication {
     this.loadAccountByEmailRepository = loadAccountByEmailRepository
   }
 
-  async auth (authentication: AuthenticationModel): Promise<string> {
-    await this.loadAccountByEmailRepository.load(authentication.email)
-    return 'any_token'
+  async auth (authentication: AuthenticationModel): Promise<string | null> {
+    const account = await this.loadAccountByEmailRepository.load(authentication.email)
+    if (!account) {
+      return null
+    }
+    return null
   }
 }
