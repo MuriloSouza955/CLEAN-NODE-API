@@ -22,8 +22,8 @@ export class DbAuthentication implements Authentication {
     const account = await this.loadAccountByEmailRepository.load(authentication.email)
     if (account) {
       const isValid = await this.hashComparer.compare(authentication.password, account.password)
-      const accessToken = await this.tokenGenerator.generate(account.id)
       if (isValid) {
+        const accessToken = await this.tokenGenerator.generate(account.id)
         return accessToken
       }
     }
