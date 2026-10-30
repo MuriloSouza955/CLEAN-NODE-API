@@ -1,8 +1,11 @@
-import type { Authentication, AuthenticationModel } from '../../../domain/usecases/authentication'
-import type { HashComparer } from '../../protocols/criptography/hash-comparer'
-import type { LoadAccountByEmailRepository } from '../../protocols/db/load-acccount-by-email-repository'
-import type { TokenGenerator } from '../../protocols/criptography/token-generator'
-import type { UpdateAccessTokenRepository } from '../../protocols/db/db-access-token-repository'
+import type {
+  Authentication,
+  AuthenticationModel,
+  LoadAccountByEmailRepository,
+  HashComparer,
+  TokenGenerator,
+  UpdateAccessTokenRepository
+} from './db-authentication-protocols'
 
 export class DbAuthentication implements Authentication {
   private readonly loadAccountByEmailRepository: LoadAccountByEmailRepository

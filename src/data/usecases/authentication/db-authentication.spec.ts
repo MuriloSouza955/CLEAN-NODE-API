@@ -1,10 +1,12 @@
-import type { AccountModel } from '../../../domain/models/account'
-import type { AuthenticationModel } from '../../../domain/usecases/authentication'
-import type { LoadAccountByEmailRepository } from '../../protocols/db/load-acccount-by-email-repository'
-import type { HashComparer } from '../../protocols/criptography/hash-comparer'
 import { DbAuthentication } from './db-authentication'
-import type { TokenGenerator } from '../../protocols/criptography/token-generator'
-import type { UpdateAccessTokenRepository } from '../../protocols/db/db-access-token-repository'
+import type {
+  AccountModel,
+  AuthenticationModel,
+  LoadAccountByEmailRepository,
+  HashComparer,
+  TokenGenerator,
+  UpdateAccessTokenRepository
+} from './db-authentication-protocols'
 
 const makeFakeAccount = (): AccountModel => ({
   id: 'any_id',
