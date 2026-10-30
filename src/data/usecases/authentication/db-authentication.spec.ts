@@ -1,6 +1,6 @@
 import type { AccountModel } from '../../../domain/models/account'
 import { type AuthenticationModel } from '../../../domain/usecases/authentication'
-import type { LoadAccountByEmailRepository } from '../../protocols/load-acccount-by-email-repository'
+import type { LoadAccountByEmailRepository } from '../../protocols/db/load-acccount-by-email-repository'
 import { DbAuthentication } from './db-authentication'
 
 const makeFakeAccount = (): AccountModel => ({

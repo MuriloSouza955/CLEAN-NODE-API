@@ -1,5 +1,5 @@
 import type { Authentication, AuthenticationModel } from '../../../domain/usecases/authentication'
-import type { LoadAccountByEmailRepository } from '../../protocols/load-acccount-by-email-repository'
+import type { LoadAccountByEmailRepository } from '../../protocols/db/load-acccount-by-email-repository'
 
 export class DbAuthentication implements Authentication {
   private readonly loadAccountByEmailRepository: LoadAccountByEmailRepository
