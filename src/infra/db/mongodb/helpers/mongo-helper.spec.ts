@@ -18,4 +18,8 @@ describe('Mongo Helper', () => {
     accountCollection = await sut.getCollection('accounts')
     expect(accountCollection).toBeTruthy()
   })
+
+  test('Should not throw if disconnect is called without an active client', async () => {
+    await sut.disconnect()
+  })
 })
