@@ -50,6 +50,7 @@ const makeSut = (): SutTypes => {
   const sut = new SignupController(emailValidatorStub, addAccountStub)
   return { sut, emailValidatorStub, addAccountStub }
 }
+
 describe('Signup Controller', () => {
   test('Should return 400 if no name is provided', async () => {
     const { sut } = makeSut()

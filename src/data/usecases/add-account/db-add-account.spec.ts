@@ -9,6 +9,7 @@ const makeHasher = (): Hasher => {
   }
   return new HasherStub()
 }
+
 const makeAddAccountRepository = (): AddAccountRepository => {
   class AddAccountRepositoryStub implements AddAccountRepository {
     async add (accountData: AddAccountModel): Promise<AccountModel> {
