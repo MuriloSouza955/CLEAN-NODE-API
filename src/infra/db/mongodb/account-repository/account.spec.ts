@@ -56,7 +56,7 @@ describe('Account Mongo Repository', () => {
     expect(account).toBeFalsy()
   })
 
-  test('Should update access token on updateAccessToken success', async () => {
+  test('Should update the account access token on updateAccessToken success', async () => {
     const sut = makeSut()
     const res = await accountCollection.insertOne({
       name: 'any_name',
