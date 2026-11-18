@@ -7,10 +7,5 @@ export const makeSignupValidation = (): ValidationComposite => {
   for (const field of ['name', 'email', 'password', 'passwordConfirmation']) {
     validations.push(new RequiredFieldValidation(field))
   }
-  return new ValidationComposite([
-    new RequiredFieldValidation('name'),
-    new RequiredFieldValidation('email'),
-    new RequiredFieldValidation('password'),
-    new RequiredFieldValidation('passwordConfirmation')
-  ])
+  return new ValidationComposite(validations)
 }
