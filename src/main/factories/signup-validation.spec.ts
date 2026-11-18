@@ -3,12 +3,23 @@ import type { Validation } from '../../presentation/helpers/validators/validatio
 import { ValidationComposite } from '../../presentation/helpers/validators/validation-composite'
 import { makeSignupValidation } from './signup-validation'
 import { CompareFieldsValidation } from '../../presentation/helpers/validators/compare-fields-validation'
+import { EmailValidation } from '../../presentation/helpers/validators/email-validation'
+import type { EmailValidator } from '../../presentation/protocols/email-validator'
 
 jest.mock('../../presentation/helpers/validators/validation-composite', () => ({
   ValidationComposite: jest.fn().mockImplementation(() => ({
     validate: jest.fn()
   }))
 }))
+
+const makeEmailValidator = (): EmailValidator => {
+  class EmailValidatorStub implements EmailValidator {
+    isValid (email: string): boolean {
+      return true
+    }
+  }
+  return new EmailValidatorStub()
+}
 
 describe('Signup Validation Factory', () => {
   test('Should call ValidationComposite with all validations', () => {
@@ -18,6 +29,7 @@ describe('Signup Validation Factory', () => {
       validations.push(new RequiredFieldValidation(field))
     }
     validations.push(new CompareFieldsValidation('password', 'passwordConfirmation'))
+    validations.push(new EmailValidation('email', makeEmailValidator()))
     expect(ValidationComposite).toHaveBeenCalledWith(validations)
   })
 })
