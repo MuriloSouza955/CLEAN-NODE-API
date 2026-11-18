@@ -2,7 +2,7 @@ import { SignupController } from './signup'
 import { MissingParamError, ServerError } from '../../errors'
 import type { AccountModel } from '../../../domain/models/account'
 import type { AddAccount, AddAccountModel, HttpRequest, Validation } from './signup-protocols'
-import { ok, badRequest } from '../../helpers/http-helper'
+import { ok, badRequest } from '../../helpers/http/http-helper'
 
 const makeFakeRequest = (): HttpRequest => ({
   body: {

@@ -1,5 +1,5 @@
 import { LoginController } from './login'
-import { badRequest, ok, serverError, unauthorized } from '../../helpers/http-helper'
+import { badRequest, ok, serverError, unauthorized } from '../../helpers/http/http-helper'
 import { InvalidParamError, MissingParamError } from '../../errors'
 import type { EmailValidator, HttpRequest, Authentication, AuthenticationModel } from './login-protocols'
 
