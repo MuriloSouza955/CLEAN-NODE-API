@@ -1,4 +1,4 @@
-import { RequiredFieldValidation } from '../../presentation/helpers/validators/required-field-composite'
+import { RequiredFieldValidation } from '../../presentation/helpers/validators/required-field-validation'
 import type { Validation } from '../../presentation/protocols/validation'
 import { ValidationComposite } from '../../presentation/helpers/validators/validation-composite'
 import { makeSignupValidation } from './signup-validation'
