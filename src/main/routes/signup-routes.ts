@@ -1,5 +1,5 @@
 import type { Router } from 'express'
-import { adaptRoute } from '../adapter/express-routes'
+import { adaptRoute } from '../adapter/express-routes-adapter'
 import { makeSignupController } from '../factories/signup/signup-factory'
 
 export default (router: Router): void => {
