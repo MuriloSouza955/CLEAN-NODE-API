@@ -2,9 +2,7 @@ import type { Encrypter } from '../../../data/protocols/criptography/encrypter'
 import jwt from 'jsonwebtoken'
 
 export class JwtAdapter implements Encrypter {
-  constructor (private readonly secret: string) {
-    this.secret = secret
-  }
+  constructor (private readonly secret: string) {}
 
   async encrypt (value: string): Promise<string> {
     const acceesToken = jwt.sign({ id: value }, this.secret)
