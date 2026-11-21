@@ -1,5 +1,5 @@
 import { badRequest, serverError, ok } from '../../helpers/http/http-helper'
-import type { AddAccount, HttpRequest, HttpResponse, Controller, Validation } from './signup-protocols'
+import type { AddAccount, HttpRequest, HttpResponse, Controller, Validation } from './signup-controller-protocols'
 
 export class SignupController implements Controller {
   private readonly addAccount: AddAccount
