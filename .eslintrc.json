@@ -9,7 +9,15 @@
   },
   "overrides": [
     {
-      "files": ["jest-unit-config.js", "jest-integration-config.js"],
+      "files": [
+        "jest.config.js",
+        "jest-unit-config.js",
+        "jest-integration-config.js",
+        "jest.mongodb-config.js"
+      ],
+      "parserOptions": {
+        "project": null
+      },
       "rules": {
         "@typescript-eslint/no-var-requires": "off"
       }

@@ -1,13 +1,15 @@
 {
   "compilerOptions": {
+    "rootDir": "./src",
     "outDir": "./dist",
     "module": "commonjs",
     "target": "ES2019",
     "esModuleInterop": true,
-    "allowJs": true,
-    "strict": true,
-    "types": ["node", "jest"]
+    "strictNullChecks": true
   },
-  "include": ["**/*.ts", "*.js"],
-  "exclude": ["dist", "node_modules"]
+  "include": ["src"],
+  "exclude": [
+    "**/*.spec.ts",
+    "**/*.test.ts",
+  ]
 }
