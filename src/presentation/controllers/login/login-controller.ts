@@ -19,7 +19,7 @@ export class LoginController implements Controller {
         return unauthorized()
       }
       return ok({
-        accessToken: 'any_token'
+        accessToken
       })
     } catch (error) {
       return serverError(new Error())
