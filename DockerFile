@@ -1,7 +1,6 @@
-FROM node:24.x
+FROM node:24-alpine
 WORKDIR /usr/src/clean-node-api
-COPY ./packege.json .
-RUN npm install --only=prod
-COPY ./dist ./dist
-EXPOSE 5000
-CMD npm start
+ENV NODE_ENV=production
+
+COPY package*.json ./
+RUN npm ci --omit=dev --ignore-scripts
