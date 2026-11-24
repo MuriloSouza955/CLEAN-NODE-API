@@ -1,4 +1,3 @@
-version: "29"
 services:
   mongo:
     container_name: mongo-container
@@ -10,10 +9,10 @@ services:
       - "27017:27017"
   api:
     container_name: api-container
-    build: .
+    image: node:24-alpine
+    working_dir: /usr/src/clean-node-api
     restart: always
-    image: clean-node-api
-    command: npm run debug
+    command: sh -c "npm install --omit=dev --ignore-scripts && npm run debug"
     volumes:
       - ./dist:/usr/src/clean-node-api/dist
       - ./package.json:/usr/src/clean-node-api/package.json
