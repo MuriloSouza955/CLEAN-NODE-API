@@ -1,11 +1,15 @@
 {
   "name": "clean-node-api",
   "version": "1.1.0",
-  "description": "",
+  "description": "NodeJs Rest API using TDD, Clean Architecture and SOLID principles with Typescript",
   "main": "index.js",
+  "author": "Murilo Souza",
+  "license": "ISC",
+  "repository": "github:rmanguinho/clean-ts-api",
   "scripts": {
     "start": "node dist/main/server.js",
     "build": "rimraf dist && tsc",
+    "debug": "node --inspect=0.0.0.0:9222 --nolazy dist/main/server.js",
     "up": "npm run build && docker-compose up -d",
     "down": "docker-compose down",
     "lint": "eslint . --ext .ts --no-error-on-unmatched-pattern",
@@ -19,8 +23,6 @@
     "test:ci": "npm test -- --coverage"
   },
   "keywords": [],
-  "author": "Murilo Souza",
-  "license": "ISC",
   "devDependencies": {
     "@shelf/jest-mongodb": "^4.3.2",
     "@types/bcrypt": "^6.0.0",
