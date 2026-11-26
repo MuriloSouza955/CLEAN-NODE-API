@@ -1,13 +1,21 @@
-import { CompareFieldsValidation, EmailValidation, RequiredFieldValidation, ValidationComposite } from '../../../presentation/helpers/validators'
-import type { EmailValidator } from '../../../presentation/protocols/email-validator'
-import type { Validation } from '../../../presentation/protocols/validation'
+import {
+  CompareFieldsValidation,
+  EmailValidation,
+  RequiredFieldValidation,
+  ValidationComposite
+} from '../../../../presentation/helpers/validators'
+import type { EmailValidator } from '../../../../presentation/protocols/email-validator'
+import type { Validation } from '../../../../presentation/protocols/validation'
 import { makeSignupValidation } from './signup-validation-factory'
 
-jest.mock('../../../presentation/helpers/validators/validation-composite', () => ({
-  ValidationComposite: jest.fn().mockImplementation(() => ({
-    validate: jest.fn()
-  }))
-}))
+jest.mock(
+  '../../../../presentation/helpers/validators/validation-composite',
+  () => ({
+    ValidationComposite: jest.fn().mockImplementation(() => ({
+      validate: jest.fn()
+    }))
+  })
+)
 
 const makeEmailValidator = (): EmailValidator => {
   class EmailValidatorStub implements EmailValidator {
@@ -25,7 +33,9 @@ describe('Signup Validation Factory', () => {
     for (const field of ['name', 'email', 'password', 'passwordConfirmation']) {
       validations.push(new RequiredFieldValidation(field))
     }
-    validations.push(new CompareFieldsValidation('password', 'passwordConfirmation'))
+    validations.push(
+      new CompareFieldsValidation('password', 'passwordConfirmation')
+    )
     validations.push(new EmailValidation('email', makeEmailValidator()))
     expect(ValidationComposite).toHaveBeenCalledWith(validations)
   })
