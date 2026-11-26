@@ -1,4 +1,4 @@
-import type { AccountModel } from '../models/account'
+import type { AccountModel } from '../../domain/models/account'
 
 export interface AddAccountModel {
   name: string
@@ -7,5 +7,5 @@ export interface AddAccountModel {
 }
 
 export interface AddAccount {
-  add: (account: AddAccountModel) => Promise<AccountModel>
+  add: (account: AddAccountModel) => Promise<AccountModel | null>
 }
