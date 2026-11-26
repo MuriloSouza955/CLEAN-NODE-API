@@ -1,5 +1,12 @@
 import { badRequest, serverError, ok } from '../../helpers/http/http-helper'
-import type { AddAccount, HttpRequest, HttpResponse, Controller, Validation, Authentication } from './signup-controller-protocols'
+import type {
+  AddAccount,
+  HttpRequest,
+  HttpResponse,
+  Controller,
+  Validation,
+  Authentication
+} from './signup-controller-protocols'
 
 export class SignupController implements Controller {
   constructor (
@@ -15,16 +22,16 @@ export class SignupController implements Controller {
         return badRequest(error)
       }
       const { name, email, password } = httpRequest.body
-      const account = await this.addAccount.add({
+      await this.addAccount.add({
         name,
         email,
         password
       })
-      await this.authentication.auth({
+      const accessToken = await this.authentication.auth({
         email,
         password
       })
-      return ok(account)
+      return ok({ accessToken })
     } catch (error) {
       return serverError(error as Error)
     }
