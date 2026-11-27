@@ -1,4 +1,4 @@
-import type { AddAccountModel, AccountModel, AddAccountRepository, Hasher } from './db-add-account-protocols'
+import type { AddAccountModel, AccountModel, AddAccountRepository, Hasher, LoadAccountByEmailRepository } from './db-add-account-protocols'
 import { DbAddAccount } from './db-add-account'
 
 const makeHasher = (): Hasher => {
@@ -26,23 +26,34 @@ const makeFakeAccount = (): AccountModel => ({
   password: 'hashed_password'
 })
 
-interface SutTypes {
-  sut: DbAddAccount
-  hasherStub: Hasher
-  addAccountRepositoryStub: AddAccountRepository
-}
-
 const makeFakeAccountData = (): AddAccountModel => ({
   name: 'valid_name',
   email: 'valid_email@mail.com',
   password: 'valid_password'
 })
 
+const makeLoadAccountByEmailRepositiry = (): LoadAccountByEmailRepository => {
+  class LoadAccountByEnmailRepositoryStub implements LoadAccountByEmailRepository {
+    async loadByEmail (email: string): Promise<AccountModel | null> {
+      return await new Promise(resolve => { resolve(makeFakeAccount()) })
+    }
+  }
+  return new LoadAccountByEnmailRepositoryStub()
+}
+
+interface SutTypes {
+  sut: DbAddAccount
+  hasherStub: Hasher
+  addAccountRepositoryStub: AddAccountRepository
+  loadAccountByEnmailRepositoryStub: LoadAccountByEmailRepository
+}
+
 const makeSut = (): SutTypes => {
   const hasherStub = makeHasher()
+  const loadAccountByEnmailRepositoryStub = makeLoadAccountByEmailRepositiry()
   const addAccountRepositoryStub = makeAddAccountRepository()
-  const sut = new DbAddAccount(hasherStub, addAccountRepositoryStub)
-  return { sut, hasherStub, addAccountRepositoryStub }
+  const sut = new DbAddAccount(hasherStub, addAccountRepositoryStub, loadAccountByEnmailRepositoryStub)
+  return { sut, hasherStub, addAccountRepositoryStub, loadAccountByEnmailRepositoryStub }
 }
 
 describe('DbAddAccount UseCase', () => {
@@ -82,5 +93,12 @@ describe('DbAddAccount UseCase', () => {
     const { sut } = makeSut()
     const account = await sut.add(makeFakeAccountData())
     expect(account).toEqual(makeFakeAccount())
+  })
+
+  test('Should call LoadAccountByEmailRepositiry with correct email', async () => {
+    const { sut, loadAccountByEnmailRepositoryStub } = makeSut()
+    const loadSpy = jest.spyOn(loadAccountByEnmailRepositoryStub, 'loadByEmail')
+    await sut.add(makeFakeAccountData())
+    expect(loadSpy).toHaveBeenCalledWith('valid_email@mail.com')
   })
 })
