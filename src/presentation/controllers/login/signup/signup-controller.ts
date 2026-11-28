@@ -1,10 +1,10 @@
-import { EmailInUseError } from '../../errors/email-in-use-error'
+import { EmailInUseError } from '../../../errors/email-in-use-error'
 import {
   badRequest,
   serverError,
   ok,
   forbidden
-} from '../../helpers/http/http-helper'
+} from '../../../helpers/http/http-helper'
 import type {
   AddAccount,
   HttpRequest,
