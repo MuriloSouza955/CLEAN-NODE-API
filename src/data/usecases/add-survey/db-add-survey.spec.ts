@@ -1,7 +1,7 @@
 import type { AddSurveyModel, AddSurveyRepository } from './db-add-survey-protocols'
 import { DbAddSurvey } from './db-add-survey'
 
-const makeFakerSUrveydata = (): AddSurveyModel => ({
+const makeFakeSurveydata = (): AddSurveyModel => ({
   question: 'any_question',
   answers: [{
     image: 'any_image',
@@ -36,8 +36,15 @@ describe('DbAddSurvey Usecase', () => {
   test('Should call AddSurveyRepository with correct values', async () => {
     const { sut, addSurveyRepositoryStub } = makeSut()
     const addSpy = jest.spyOn(addSurveyRepositoryStub, 'add')
-    const surveyData = makeFakerSUrveydata()
+    const surveyData = makeFakeSurveydata()
     await sut.add(surveyData)
     expect(addSpy).toHaveBeenCalledWith(surveyData)
+  })
+
+  test('Should throw if AddSurveyRepository throws', async () => {
+    const { sut, addSurveyRepositoryStub } = makeSut()
+    jest.spyOn(addSurveyRepositoryStub, 'add').mockRejectedValueOnce(new Error())
+    const promise = sut.add(makeFakeSurveydata())
+    await expect(promise).rejects.toThrow()
   })
 })
