@@ -3,7 +3,7 @@ import type { AddAccountRepository } from '../../../../data/protocols/db/account
 import type { AddAccountModel } from '../../../../domain/usecases/add-account'
 import type { AccountModel } from '../../../../domain/models/account'
 import { MongoHelper } from '../helpers/mongo-helper'
-import type { LoadAccountByEmailRepository } from '../../../../data/protocols/db/account/load-acccount-by-email-repository'
+import type { LoadAccountByEmailRepository } from '../../../../data/protocols/db/account/load-account-by-email-repository'
 import type { UpdateAccessTokenRepository } from '../../../../data/protocols/db/account/update-access-token-repository'
 
 export class AccountMongoRepository implements AddAccountRepository, LoadAccountByEmailRepository, UpdateAccessTokenRepository {
