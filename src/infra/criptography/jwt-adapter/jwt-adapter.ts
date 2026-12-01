@@ -5,7 +5,7 @@ export class JwtAdapter implements Encrypter {
   constructor (private readonly secret: string) {}
 
   async encrypt (value: string): Promise<string> {
-    const acceesToken = jwt.sign({ id: value }, this.secret)
-    return acceesToken as any
+    const accessToken = jwt.sign({ id: value }, this.secret)
+    return accessToken as any
   }
 }
