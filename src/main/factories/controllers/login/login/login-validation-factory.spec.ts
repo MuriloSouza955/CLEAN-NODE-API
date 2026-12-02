@@ -2,13 +2,13 @@ import {
   EmailValidation,
   RequiredFieldValidation,
   ValidationComposite
-} from '../../../../validation/validators'
-import type { EmailValidator } from '../../../../validation/protocols/email-validator'
+} from '../../../../../validation/validators'
+import type { EmailValidator } from '../../../../../validation/protocols/email-validator'
 import { makeLoginValidation } from './login-validation-factory'
-import type { Validation } from '../../../../presentation/protocols'
+import type { Validation } from '../../../../../presentation/protocols'
 
 jest.mock(
-  '../../../../validation/validators/validation-composite',
+  '../../../../../validation/validators/validation-composite',
   () => ({
     ValidationComposite: jest.fn().mockImplementation(() => ({
       validate: jest.fn()
