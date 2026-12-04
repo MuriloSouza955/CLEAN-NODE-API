@@ -22,22 +22,20 @@ describe('Survey Routes', () => {
   })
 
   describe('POST /surveys', () => {
-    test('Should return 204 on survey creation', async () => {
+    test('Should return 403 on survey without accessToken', async () => {
       await request(app)
         .post('/api/surveys')
         .send({
           question: 'Question',
-          answers: [
-            {
-              text: 'Answer 1',
-              image: 'http://image-name.com'
-            },
-            {
-              text: 'Answer 2'
-            }
-          ]
+          answers: [{
+            text: 'Answer 1',
+            image: 'http://image-name.com'
+          },
+          {
+            text: 'Answer 2'
+          }]
         })
-        .expect(204)
+        .expect(403)
     })
   })
 })
