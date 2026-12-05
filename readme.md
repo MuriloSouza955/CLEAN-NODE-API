@@ -1,4 +1,5 @@
-[![CI](https://github.com/MurilloSouza955/CLEAN-NODE-API/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/MurilloSouza955/CLEAN-NODE-API/actions/workflows/ci.yml)
+[![CI](https://github.com/MuriloSouza955/CLEAN-NODE-API/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/MuriloSouza955/CLEAN-NODE-API/actions/workflows/ci.yml)
+[![Coverage Status](https://coveralls.io/repos/github/MuriloSouza955/CLEAN-NODE-API/badge.svg?branch=master)](https://coveralls.io/github/MuriloSouza955/CLEAN-NODE-API?branch=master)
 
 # **Clean Node API**
 
