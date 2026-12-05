@@ -4,5 +4,5 @@ import setupRoutes from './routes'
 
 export const app = express()
 setupMiddlewares(app)
-setupRoutes(app)
+export const appReady = setupRoutes(app)
 export default app

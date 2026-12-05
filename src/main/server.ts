@@ -3,7 +3,8 @@ import env from './config/env'
 
 MongoHelper.connect(env.mongoUrl)
   .then(async () => {
-    const app = (await import('./config/app')).default
+    const { default: app, appReady } = await import('./config/app')
+    await appReady
     app.listen(env.port, () => { console.log(`Server is running at http://localhost:${env.port}`) })
   })
   .catch(console.error)
