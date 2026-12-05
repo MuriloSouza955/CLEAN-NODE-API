@@ -1,5 +1,7 @@
 [![CI](https://github.com/MuriloSouza955/CLEAN-NODE-API/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/MuriloSouza955/CLEAN-NODE-API/actions/workflows/ci.yml)
 [![Coverage Status](https://coveralls.io/repos/github/MuriloSouza955/CLEAN-NODE-API/badge.svg)](https://coveralls.io/github/MuriloSouza955/CLEAN-NODE-API)
+![Node](https://img.shields.io/badge/node-24.x-339933?logo=node.js&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
 # **Clean Node API**
 
