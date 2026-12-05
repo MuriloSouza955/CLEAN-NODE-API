@@ -35,3 +35,9 @@ jobs:
 
       - name: Testes com cobertura
         run: npm run test:ci
+
+      - name: Enviar cobertura para o Coveralls
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path-to-lcov: ./coverage/lcov.info

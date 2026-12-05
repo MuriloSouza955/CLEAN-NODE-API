@@ -1,3 +1,5 @@
+[![CI](https://github.com/MurilloSouza955/CLEAN-NODE-API/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/MurilloSouza955/CLEAN-NODE-API/actions/workflows/ci.yml)
+
 # **Clean Node API**
 
 > ## APIs construídas no treinamento
