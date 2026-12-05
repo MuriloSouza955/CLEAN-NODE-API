@@ -4,7 +4,7 @@ module.exports = {
       dbName: 'jest'
     },
     binary: {
-      version: '6.0.0',
+      version: '7.0.14',
       skipMD5: true
     },
     autoStart: false
