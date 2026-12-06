@@ -14,8 +14,8 @@ export class SurveyMongoRepository implements AddSurveyRepository, LoadSurveysRe
     const surveyCollection = await MongoHelper.getCollection('surveys')
     const surveys = await surveyCollection.find().toArray()
     return surveys.map(({ _id, ...survey }) => ({
-      ...survey,
-      id: _id.toHexString()
+      id: _id.toHexString(),
+      ...survey
     })) as SurveyModel[]
   }
 }
