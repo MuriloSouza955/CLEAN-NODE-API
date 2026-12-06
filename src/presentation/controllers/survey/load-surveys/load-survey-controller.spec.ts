@@ -1,7 +1,7 @@
 import { LoadSurveysController } from './load-surveys-controller'
 import type { LoadSurveys, SurveyModel } from './load-survey-controller-protocols'
 import MockDate from 'mockdate'
-import { ok, serverError } from '../../../helpers/http/http-helper'
+import { noContent, ok, serverError } from '../../../helpers/http/http-helper'
 
 const makeFakeSurveys = (): SurveyModel[] => {
   return [{
@@ -59,7 +59,14 @@ describe('LoadSurveys Controller', () => {
     expect(loadSpy).toHaveBeenCalled()
   })
 
-  test('should return 200 on success', async () => {
+  test('should return 204 if LoadSurveys return empty list', async () => {
+    const { sut, loadSurveysStub } = makeSut()
+    jest.spyOn(loadSurveysStub, 'load').mockReturnValueOnce(new Promise((resolve) => { resolve([]) }))
+    const httpResponse = await sut.handle({})
+    expect(httpResponse).toEqual(noContent())
+  })
+
+  test('should return 204 on success', async () => {
     const { sut } = makeSut()
     const httpResponse = await sut.handle({})
     expect(httpResponse).toEqual(ok(makeFakeSurveys()))
