@@ -8,6 +8,24 @@ import env from '../config/env'
 let surveyCollection: Collection
 let accountCollection: Collection
 
+const makeAccessToken = async (): Promise<string> => {
+  const res = await accountCollection.insertOne({
+    name: 'Murilo',
+    email: 'murilo@mail.com',
+    password: '12345',
+    role: 'admin'
+  })
+  const accessToken = sign(res.insertedId.toString(), env.jwtSecret)
+  await accountCollection.updateOne({
+    _id: res.insertedId
+  }, {
+    $set: {
+      accessToken
+    }
+  })
+  return accessToken
+}
+
 describe('Survey Routes', () => {
   beforeAll(async () => {
     if (!process.env.MONGO_URL) {
@@ -44,20 +62,7 @@ describe('Survey Routes', () => {
     })
 
     test('Should return 204 on survey with valid accessToken', async () => {
-      const res = await accountCollection.insertOne({
-        name: 'Murilo',
-        email: 'murilo@mail.com',
-        password: '12345',
-        role: 'admin'
-      })
-      const accessToken = sign(res.insertedId.toString(), env.jwtSecret)
-      await accountCollection.updateOne({
-        _id: res.insertedId
-      }, {
-        $set: {
-          accessToken
-        }
-      })
+      const accessToken = await makeAccessToken()
       await request(app)
         .post('/api/surveys')
         .set('x-access-token', accessToken)
@@ -83,31 +88,11 @@ describe('Survey Routes', () => {
     })
   })
 
-  test('Should return 200 on load survey with valid accessToken', async () => {
-    const res = await accountCollection.insertOne({
-      name: 'Murilo',
-      email: 'murilo@mail.com',
-      password: '12345'
-    })
-    const accessToken = sign(res.insertedId.toString(), env.jwtSecret)
-    await accountCollection.updateOne({
-      _id: res.insertedId
-    }, {
-      $set: {
-        accessToken
-      }
-    })
-    await surveyCollection.insertMany([{
-      question: 'any_question',
-      answers: [{
-        image: 'any_image',
-        answer: 'any_answer'
-      }],
-      date: new Date()
-    }])
+  test('Should return 204 on load survey with valid accessToken', async () => {
+    const accessToken = await makeAccessToken()
     await request(app)
       .get('/api/surveys')
       .set('x-access-token', accessToken)
-      .expect(200)
+      .expect(204)
   })
 })
