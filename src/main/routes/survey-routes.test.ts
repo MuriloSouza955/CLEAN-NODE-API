@@ -82,4 +82,32 @@ describe('Survey Routes', () => {
         .expect(403)
     })
   })
+
+  test('Should return 200 on load survey with valid accessToken', async () => {
+    const res = await accountCollection.insertOne({
+      name: 'Murilo',
+      email: 'murilo@mail.com',
+      password: '12345'
+    })
+    const accessToken = sign(res.insertedId.toString(), env.jwtSecret)
+    await accountCollection.updateOne({
+      _id: res.insertedId
+    }, {
+      $set: {
+        accessToken
+      }
+    })
+    await surveyCollection.insertMany([{
+      question: 'any_question',
+      answers: [{
+        image: 'any_image',
+        answer: 'any_answer'
+      }],
+      date: new Date()
+    }])
+    await request(app)
+      .get('/api/surveys')
+      .set('x-access-token', accessToken)
+      .expect(200)
+  })
 })
