@@ -63,7 +63,7 @@ const makeAddAccount = (): AddAccount => {
   return new AddAccountStub()
 }
 
-interface SutTypes {
+type SutTypes = {
   sut: SignupController
   addAccountStub: AddAccount
   validationStub: Validation
