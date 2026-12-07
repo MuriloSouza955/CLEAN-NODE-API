@@ -1,6 +1,6 @@
 import { SignupController } from './signup-controller'
-import { MissingParamError, ServerError, EmailInUseError } from '../../../errors'
-import type { AccountModel } from '../../../../domain/models/account'
+import { MissingParamError, ServerError, EmailInUseError } from '@/presentation/errors'
+import type { AccountModel } from '@/domain/models/account'
 import type {
   AddAccount,
   AddAccountModel,
@@ -14,7 +14,7 @@ import {
   badRequest,
   serverError,
   forbidden
-} from '../../../helpers/http/http-helper'
+} from '@/presentation/helpers/http/http-helper'
 
 const makeFakeRequest = (): HttpRequest => ({
   body: {

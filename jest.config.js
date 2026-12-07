@@ -11,6 +11,9 @@ module.exports = {
   coverageDirectory: 'coverage',
   testEnvironment: 'node',
   transform: {
-    '.+\\.ts$': ['ts-jest', { tsconfig: 'tsconfig.eslint.json' }]
+    '.+\\.ts$': ['ts-jest', { tsconfig: 'tsconfig.json' }]
+  },
+  moduleNameMapper: {
+    '@/(.*)': '<rootDir>/src/$1'
   }
 }

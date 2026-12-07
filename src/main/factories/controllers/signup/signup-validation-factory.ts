@@ -3,9 +3,9 @@ import {
   ValidationComposite,
   CompareFieldsValidation,
   EmailValidation
-} from '../../../../validation/validators'
-import type { Validation } from '../../../../presentation/protocols'
-import { EmailValidatorAdapter } from '../../../../validation/validators/email-validator-adapter'
+} from '@/validation/validators'
+import type { Validation } from '@/presentation/protocols'
+import { EmailValidatorAdapter } from '@/validation/validators/email-validator-adapter'
 
 export const makeSignupValidation = (): ValidationComposite => {
   const validations: Validation[] = []
