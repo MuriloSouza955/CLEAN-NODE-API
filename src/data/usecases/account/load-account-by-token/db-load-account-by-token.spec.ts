@@ -1,4 +1,4 @@
-import type { Decrypter, LoadAccountByTokenRepository, AccountModel } from './db-load-account-by-token-protocol'
+import type { Decrypter, LoadAccountByTokenRepository, AccountModel } from './db-load-account-by-token-protocols'
 import { DbLoadAccountByToken } from './db-load-account-by-token'
 
 const makeFakeAccount = (): AccountModel => ({
