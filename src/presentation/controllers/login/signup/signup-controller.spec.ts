@@ -1,13 +1,10 @@
 import { SignupController } from './signup-controller'
 import { MissingParamError, ServerError, EmailInUseError } from '@/presentation/errors'
-import type { AccountModel } from '@/domain/models/account'
 import type {
   AddAccount,
-  AddAccountParams,
   HttpRequest,
   Validation,
-  Authentication,
-  AuthenticationParams
+  Authentication
 } from './signup-controller-protocols'
 import {
   ok,
@@ -15,6 +12,7 @@ import {
   serverError,
   forbidden
 } from '@/presentation/helpers/http/http-helper'
+import { mockValidation, mockAuthentication, mockAddAccount } from '@/presentation/test'
 
 const makeFakeRequest = (): HttpRequest => ({
   body: {
@@ -25,44 +23,6 @@ const makeFakeRequest = (): HttpRequest => ({
   }
 })
 
-const makeAuthentication = (): Authentication => {
-  class AuthenticationStub implements Authentication {
-    async auth (authentication: AuthenticationParams): Promise<string | null> {
-      return await new Promise((resolve) => {
-        resolve('any_token')
-      })
-    }
-  }
-  return new AuthenticationStub()
-}
-
-const makeFakeAccount = (): AccountModel => ({
-  id: 'valid_id',
-  name: 'valid_name',
-  email: 'valid_email@mail.com',
-  password: 'valid_password'
-})
-
-const makeValidation = (): Validation => {
-  class ValidationStub implements Validation {
-    validate (input: any): Error | null {
-      return null
-    }
-  }
-  return new ValidationStub()
-}
-
-const makeAddAccount = (): AddAccount => {
-  class AddAccountStub implements AddAccount {
-    async add (account: AddAccountParams): Promise<AccountModel> {
-      return await new Promise((resolve) => {
-        resolve(makeFakeAccount())
-      })
-    }
-  }
-  return new AddAccountStub()
-}
-
 type SutTypes = {
   sut: SignupController
   addAccountStub: AddAccount
@@ -71,9 +31,9 @@ type SutTypes = {
 }
 
 const makeSut = (): SutTypes => {
-  const addAccountStub = makeAddAccount()
-  const validationStub = makeValidation()
-  const authenticationStub = makeAuthentication()
+  const addAccountStub = mockAddAccount()
+  const validationStub = mockValidation()
+  const authenticationStub = mockAuthentication()
   const sut = new SignupController(
     addAccountStub,
     validationStub,
