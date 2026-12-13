@@ -8,7 +8,7 @@ import { mockLogErrorRepository } from '@/data/test'
 const makeController = (): Controller => {
   class ControllerStub implements Controller {
     async handle (httpRequest: HttpRequest): Promise<HttpResponse> {
-      return await new Promise(resolve => { resolve(ok(mockAccountModel())) })
+      return await Promise.resolve(ok(mockAccountModel()))
     }
   }
   return new ControllerStub()
@@ -46,7 +46,7 @@ const makeSut = (): SutTypes => {
   }
 }
 describe('LogController Decorator', () => {
-  test('Should call controller handl', async () => {
+  test('Should call controller handler', async () => {
     const { sut, controllerStub } = makeSut()
     const handleSpy = jest.spyOn(controllerStub, 'handle')
     await sut.handle(makeFakeRequest())
@@ -56,14 +56,14 @@ describe('LogController Decorator', () => {
 
 test('Should return the same result of the controller', async () => {
   const { sut } = makeSut()
-  const httpReponse = await sut.handle(makeFakeRequest())
-  expect(httpReponse).toEqual(ok(mockAccountModel()))
+  const httpResponse = await sut.handle(makeFakeRequest())
+  expect(httpResponse).toEqual(ok(mockAccountModel()))
 })
 
 test('Should call LogErrorRepository with correct error if controller returns a server error', async () => {
   const { sut, controllerStub, logErrorRepositoryStub } = makeSut()
   const logSpy = jest.spyOn(logErrorRepositoryStub, 'logError')
-  jest.spyOn(controllerStub, 'handle').mockReturnValueOnce(new Promise(resolve => { resolve(makeFakeServerError()) }))
+  jest.spyOn(controllerStub, 'handle').mockReturnValueOnce(Promise.resolve(makeFakeServerError()))
   await sut.handle(makeFakeRequest())
   expect(logSpy).toHaveBeenCalledWith('any_stack')
 })

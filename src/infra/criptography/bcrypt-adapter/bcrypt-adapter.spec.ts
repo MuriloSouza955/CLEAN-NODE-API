@@ -3,10 +3,10 @@ import { BcryptAdapter } from './bcrypt-adapter'
 
 jest.mock('bcrypt', () => ({
   hash: async (): Promise<string> => {
-    return await new Promise(resolve => { resolve('hash') })
+    return await Promise.resolve('hash')
   },
   compare: async (): Promise<boolean> => {
-    return await new Promise(resolve => { resolve(true) })
+    return await Promise.resolve(true)
   }
 }))
 
@@ -32,7 +32,7 @@ describe('Bcrypt Adapter', () => {
 
     test('Should throw if hash throws', async () => {
       const sut = makeSut()
-      jest.spyOn(bcrypt, 'hash').mockReturnValueOnce(new Promise((_resolve, reject) => { reject(new Error()) }) as any)
+      jest.spyOn(bcrypt, 'hash').mockReturnValueOnce(Promise.reject(new Error()) as any)
       const promise = sut.hash('any_value')
       await expect(promise).rejects.toThrow()
     })
@@ -54,14 +54,14 @@ describe('Bcrypt Adapter', () => {
 
     test('Should return false when compare fails', async () => {
       const sut = makeSut()
-      jest.spyOn(bcrypt, 'compare').mockReturnValueOnce(new Promise((resolve: (value: boolean) => void) => { resolve(false) }) as any)
+      jest.spyOn(bcrypt, 'compare').mockReturnValueOnce(Promise.resolve(false) as any)
       const isValid = await sut.compare('any_value', 'any_hash')
       expect(isValid).toBe(false)
     })
 
     test('Should throw if compare throws', async () => {
       const sut = makeSut()
-      jest.spyOn(bcrypt, 'compare').mockReturnValueOnce(new Promise((_resolve, reject) => { reject(new Error()) }) as any)
+      jest.spyOn(bcrypt, 'compare').mockReturnValueOnce(Promise.reject(new Error()) as any)
       const promise = sut.compare('any_value', 'any_hash')
       await expect(promise).rejects.toThrow()
     })

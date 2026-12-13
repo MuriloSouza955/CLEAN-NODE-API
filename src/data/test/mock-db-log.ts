@@ -3,7 +3,7 @@ import { type LogErrorRepository } from '@/data/protocols/db/log/log-error-repos
 export const mockLogErrorRepository = (): LogErrorRepository => {
   class LogErrorRepositoryStub implements LogErrorRepository {
     async logError (stackError: string): Promise<void> {
-      await new Promise(resolve => { resolve(undefined) })
+      await Promise.resolve(undefined)
     }
   }
   return new LogErrorRepositoryStub()
