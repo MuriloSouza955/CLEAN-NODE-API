@@ -1,6 +1,6 @@
 import { badRequest, noContent, serverError } from '@/presentation/helpers/http/http-helper'
 import { AddSurveyController } from './add-survey-controller'
-import type { Validation, HttpRequest, AddSurvey, AddSurveyModel } from './add-survey-controller-protocols'
+import type { Validation, HttpRequest, AddSurvey, AddSurveyParams } from './add-survey-controller-protocols'
 import MockDate from 'mockdate'
 
 const makeFakeRequest = (): HttpRequest => ({
@@ -16,7 +16,7 @@ const makeFakeRequest = (): HttpRequest => ({
 
 const makeAddSurvey = (): AddSurvey => {
   class AddSurveyStub implements AddSurvey {
-    async add (data: AddSurveyModel): Promise<void> {
+    async add (data: AddSurveyParams): Promise<void> {
       await new Promise<void>(resolve => { resolve() })
     }
   }
